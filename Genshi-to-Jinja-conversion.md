@@ -92,9 +92,13 @@ map.connect('harvest_new', '/harvest/new', controller=controller, action='new')
 Delete this reference, but check the file it refers to. If it doesn't exist then it will fallback to ckan/templates/layout.html which has nothing in, so you can ignore it.
 
 # ${}
-```${...}```
+```
+${...}
+```
 -> becomes
-```{{ ... }}```
+```
+{{ ... }}
+```
 I suggest we do put in a space just inside each bracket, for easy reading.
 
 # c.something (context variable)
@@ -137,7 +141,7 @@ Consider calling the snippet from the template, rather than rendering it separat
 {% snippet 'snippets/new_form.html' %}
 ```
 
-# &lt;py:for%gt; &lt;py:if%gt; etc.
+# &lt;py:for&gt; &lt;py:if&gt; etc.
 ```
 <py:for>
 {% for item in navigation %} .. {% endfor %}
