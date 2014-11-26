@@ -1,0 +1,148 @@
+# &lt;html&gt; & Genshi cruft
+-> Delete
+```
+<html xmlns:py="http://genshi.edgewall.org/"
+  xmlns:i18n="http://genshi.edgewall.org/i18n"
+  xmlns:xi="http://www.w3.org/2001/XInclude"
+  py:strip="">
+...
+</html>
+```
+
+# Headings
+## On the tab 
+```
+<py:def function="page_title">New - Harvest Source</py:def>
+```
+-> becomes
+```
+{% block title %}New - Harvest Source - {{ super() }}{% endblock %}
+```
+## In the page
+```
+<py:def function="page_heading">New harvest source </py:def>
+```
+-> becomes
+```
+<h1>New harvest source</h1>
+```
+
+## No sidebar
+```
+<py:def function="body_class">no-sidebar</py:def>
+```
+-> delete
+
+## Optional head
+```
+<py:def function="optional_head">
+ ...
+</py:def>
+```
+e.g. links to CSS
+-> becomes
+```
+{% block optional_head %}
+ ...
+{% endblock %}
+```
+
+## Breadcrumbs
+```
+  <py:match path="breadcrumbs">
+    <li><a href="/data/search">Datasets</a></li>
+    <li><a href="/harvest">Harvest sources</a></li>
+    <li><a href="/harvest/new">New source</a></li>
+  </py:match>
+```
+becomes
+```
+{% block breadcrumb_content %}
+  {{ h.build_nav('dgu_search', _('Datasets')) }}
+  {{ h.build_nav('harvest', _('Harvest sources')) }}
+  {{ h.build_nav('harvest_new', _('New source')) }}
+{% endblock %}
+```
+NB The first param is the route 'name' - you probably need to add it as a new param at the start of the route definition in plugin.py e.g.
+```
+map.connect('/harvest/new', controller=controller, action='new')
+```
+becomes
+```
+map.connect('harvest_new', '/harvest/new', controller=controller, action='new')
+```
+
+# Main content block
+```
+<div py:match="content">
+  ...
+</div>
+```
+-> becomes
+```
+{% block primary_content_inner %}
+  ...
+{% endblock %}
+```
+
+# includes
+```
+<xi:include href="../layout.html" />
+```
+Delete this reference, but check the file it refers to. If it doesn't exist then it will fallback to ckan/templates/layout.html which has nothing in, so you can ignore it.
+
+# ${}
+```${...}```
+-> becomes
+```{{ ... }}```
+I suggest we do put in a space just inside each bracket, for easy reading.
+
+# c.something (context variable)
+```
+${c.user}
+```
+* A couple of context variables can still be used: c.user, c.user_obj
+* Most you should pass in from the controller using extra_vars:
+```
+render('source/new.html', extra_vars={'data': data})
+```
+and then you can use them in the template unqualified:
+```
+{{data}}
+```
+
+# g.something (globals)
+```
+${g.site_url}
+```
+Some are defined? e.g. g.tracking_enabled Others need passing in using extra_vars
+
+# h.something (helpers)
+```
+{{ h.url_for(...) }}
+```
+These should all still work - both ckan and DGU helpers.
+
+# Rendered HTML passed in
+Controller:
+```
+c.form = render('source/new_source_form.html', extra_vars=vars)
+```
+Template:
+```
+${h.literal(c.form)}
+```
+Consider calling the snippet from the template, rather than rendering it separately and passing in the HTML.
+```
+{% snippet 'snippets/new_form.html' %}
+```
+
+# &lt;py:for%gt; &lt;py:if%gt; etc.
+```
+<py:for>
+{% for item in navigation %} .. {% endfor %}
+
+<py:if>
+{% if group.description %} .. {% else %} .. {% endif %}
+
+```
