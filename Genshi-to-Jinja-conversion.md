@@ -1,5 +1,4 @@
 # &lt;html&gt; & Genshi cruft
--> Delete
 ```
 <html xmlns:py="http://genshi.edgewall.org/"
   xmlns:i18n="http://genshi.edgewall.org/i18n"
@@ -8,6 +7,7 @@
 ...
 </html>
 ```
+-> Delete
 
 # Headings
 ## On the tab 
