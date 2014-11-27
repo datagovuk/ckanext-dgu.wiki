@@ -7,7 +7,10 @@
 ...
 </html>
 ```
--> Delete
+-> replace with
+```
+{% extends "page.html" %}
+```
 
 # Headings
 ## On the tab 
