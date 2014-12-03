@@ -169,6 +169,7 @@ Consider calling the snippet from the template, rather than rendering it separat
 
 <py:if>
 {% if group.description %} .. {% else %} .. {% endif %}
+{% if group.description %} .. {% elif group.name %} ... {% else %} ... {% endif %}
 
 ```
 
