@@ -88,6 +88,24 @@ map.connect('harvest_new', '/harvest/new', controller=controller, action='new')
 {% endblock %}
 ```
 
+# Macros/Includes and py:def
+
+In some cases py:def will be replaced with a block name (see breadcrumbs, title) but in others they'll actually be macros (see _dgu_jinja_util.html).  The common form for macros is :  
+
+```
+{% macro name(arg1, arg2) %}
+
+{% endmacro %}
+```
+
+When you want to use the macro elsewhere you should use it as 
+
+```
+{% import "_dgu_jinja_util.html" as m with context %}
+
+{{ m.mymacro() }} 
+```
+
 # includes
 ```
 <xi:include href="../layout.html" />
