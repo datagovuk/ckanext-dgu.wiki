@@ -153,3 +153,20 @@ Consider calling the snippet from the template, rather than rendering it separat
 {% if group.description %} .. {% else %} .. {% endif %}
 
 ```
+
+# Helper templates
+
+Helper templates (such as _dgu_util.html) are problematic because they are used in several places.  Instead use _dgu_jinja_util.html until all the necessary templates have been replaced.
+
+The following snippet has been removed from _dgu_jinja_util.html as it caused recursion problems, and so you will need to include it in your page (such as inventory/read.html) 
+
+```
+{% block optional_head %}
+    <link rel="alternate" type="application/rdf+xml" href="{{h.url_for(controller='package', action='read', id=c.pkg.name, format='rdf')}}"/>
+    <script type="text/javascript" src="{{h.url_for_static('/scripts/dgu-package.min.js')}}"></script>
+    <script type="text/javascript">
+      window.DATASET_ID = "{{c.pkg_dict.get('id')}}";
+    </script>
+    {{ super() }}
+{% endblock %}
+```
