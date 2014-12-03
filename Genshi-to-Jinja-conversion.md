@@ -136,6 +136,21 @@ and then you can use them in the template unqualified:
 {{data}}
 ```
 
+# Casts and type checks
+
+You can't use dict(), or int() in the template. There are helpers for some ```h.as_dict()```, and for things like bool() you should check ```if val```. You also can't do something like 
+
+```
+if type(x) is dict
+```
+
+instead do 
+
+```
+if h.is_dict(x)
+```
+
+
 # g.something (globals)
 ```
 ${g.site_url}
