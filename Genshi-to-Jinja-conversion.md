@@ -172,6 +172,26 @@ Consider calling the snippet from the template, rather than rendering it separat
 
 ```
 
+# Setting vars
+
+Sometimes you need to set a var to save calling a function too frequently.  You can do this like 
+
+```
+{% set myvar = h.slow_function() %}
+```
+You need to be careful though, as inside a forloop this can leak out and may not be set on each iteration.  In these cases you should do:
+
+```
+{% for x in loop_var %}
+    {% with %}
+        {% set var = h.myfunction() %}
+    {% endwith %}
+{% endfor %}
+```
+
+You could set the var in the with block, but perhaps it is more legible to structure it as above.
+
+
 # Helper templates
 
 Helper templates (such as _dgu_util.html) are problematic because they are used in several places.  Instead use _dgu_jinja_util.html until all the necessary templates have been replaced.
