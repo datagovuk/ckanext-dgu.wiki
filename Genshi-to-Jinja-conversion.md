@@ -122,6 +122,30 @@ ${...}
 ```
 I suggest we do put in a space just inside each bracket, for easy reading.
 
+# errors
+
+Typically in genshi there was a lot of 
+
+```
+<py:if="errors.get('field')">
+    <div>....
+</py:if>
+```
+
+we should change to using the macros ```display_error``` in _dgu_jinja_util.html instead.  It is used as 
+
+```
+{{ display_error(errors, name, field_error=False, msg=None) }}
+```
+
+```errors``` is the usual error dict, and name is the name of the field.  If it isn't present the macro does nothing.  If it is present it will show an error message using:
+
+1. msg if not None
+2. the contents of the error dict
+
+The field_error is used for cases where the errors were previously displayed as a ```p class="field-error"``` and the default is to show a normal bootstrap alert.
+
+
 # c.something (context variable)
 ```
 ${c.user}
