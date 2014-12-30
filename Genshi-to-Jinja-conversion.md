@@ -248,3 +248,17 @@ The following snippet has been removed from _dgu_jinja_util.html as it caused re
     {{ super() }}
 {% endblock %}
 ```
+
+# Unrendered Comments
+The extra "!" tells Genshi not to leave it in the rendered HTML.
+```
+<!--! Comment -->
+```
+-> replace with
+```
+{# Comment #}
+```
+But you can leave rendered comments:
+```
+<!-- Comment -->
+```
