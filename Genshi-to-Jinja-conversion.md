@@ -30,13 +30,22 @@
 <h1>New harvest source</h1>
 ```
 
-## No sidebar
+# No sidebar
 ```
 <py:def function="body_class">no-sidebar</py:def>
 ```
 -> delete
 
-## Optional head
+# Sidebar
+```
+<py:def function="sidebar">
+```
+-> moves to
+```
+{% block secondary_content %}
+```
+
+# Optional head
 ```
 <py:def function="optional_head">
  ...
@@ -50,7 +59,7 @@ e.g. links to CSS
 {% endblock %}
 ```
 
-## Breadcrumbs
+# Breadcrumbs
 ```
   <py:match path="breadcrumbs">
     <li><a href="/data/search">Datasets</a></li>
